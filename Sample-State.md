@@ -85,6 +85,10 @@
     "photoUpload": ["The photo file is too large"],
     "albumCreation": ["Album title cannot be blank"]
   },
+ui: {
+    loading: true/false,
+    modal: true/false
+  },
   "session": {
     "currentUserId": 1
   }
