@@ -1,3 +1,7 @@
+## Sample State for Flittr (Flickr clone)
+
+```json
+
 {
   "entities": {
     "users": {
