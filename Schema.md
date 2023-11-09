@@ -9,7 +9,7 @@
 | PasswordDigest  | STRING    | UNIQUE, NOT NULL          |
 | FullName        | STRING    |                           |
 | JoinDate        | DATE      | NOT NULL                  |
-| Bio             | TEXT      |                           |
+| Bio             | STRING    |                           |
 | Website         | STRING    |                           |
 | ProfilePicture  | STRING    |                           |
 | SessionToken    | STRING    | UNIQUE                    |
@@ -29,7 +29,7 @@
 | PhotoID         | INT       | PRIMARY KEY               |
 | UserID          | INT       | FOREIGN KEY, NOT NULL     |
 | Title           | STRING    | NOT NULL                  |
-| Description     | TEXT      |                           |
+| Description     | STRING    |                           |
 | UploadDate      | DATETIME  | NOT NULL                  |
 | URL             | STRING    | NOT NULL                  |
 
@@ -47,7 +47,7 @@
 | AlbumID         | INT       | PRIMARY KEY               |
 | UserID          | INT       | FOREIGN KEY, NOT NULL     |
 | Title           | STRING    | NOT NULL                  |
-| Description     | TEXT      |                           |
+| Description     | STRING    |                           |
 | CreationDate    | DATE      | NOT NULL                  |
 
 + `UserID` references `Users`
@@ -96,7 +96,7 @@
 | CommentID       | INT       | PRIMARY KEY               |
 | PhotoID         | INT       | FOREIGN KEY, NOT NULL     |
 | UserID          | INT       | FOREIGN KEY, NOT NULL     |
-| CommentText     | TEXT      | NOT NULL                  |
+| CommentText     | STRING    | NOT NULL                  |
 | CommentDate     | DATETIME  | NOT NULL                  |
 
 + `PhotoID` references `Photos`
