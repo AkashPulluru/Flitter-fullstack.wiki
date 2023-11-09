@@ -25,7 +25,6 @@
 - Ability to create, update, add, destroy
 - Functionality:
     - Users can upload photos with titles, descriptions, and set visibility.
-    - Albums can be created to organize photos by themes or events.
     - Both photos and albums can be edited or deleted by the user.
 
 ## Day 5: Continue Photos / Albums Creation
@@ -36,7 +35,7 @@
 - Create comments tied to a specific user / album
 - Functionality:
     - Users can add comments to photos, which are timestamped and associated with their profile.
-    - Comments can be updated to correct mistakes or change sentiment.
+    - Comments can be updated.
     - Users have the option to delete their comments.
 
 ## Day 7: Create Tags (Full CRUD)
@@ -45,11 +44,10 @@
 - Functionality:
     - Tags can be created for photos to categorize and search for similar themes.
     - Clicking on a tag will display all photos associated with that tag.
-    - Tags management allows for the creation, updating, and removal of tags.
+    - Tags can be created, updated, and removed .
 
 ## Bonus: Followers
 ### Functionality
 - Users can follow and unfollow other users.
 - A list of followers can be viewed on user profiles.
-- Notifications are sent when new followers are added.
 
