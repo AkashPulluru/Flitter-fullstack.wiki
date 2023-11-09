@@ -5,8 +5,7 @@
 - User Sign in sign out, authentication
 - Functionality:
     - Users can register for an account with a unique username and email.
-    - Secure authentication is implemented with password hashing.
-    - User session management allows for persistent sign-in across visits.
+    - Authentication has a password hash.
 
 ## Day 2: Create User (Full CRUD)
 ### Features
