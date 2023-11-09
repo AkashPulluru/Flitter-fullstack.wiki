@@ -1,23 +1,19 @@
-## Sample State for Flittr (Flickr clone)
-
-```json
 {
   "entities": {
-  "users": {
-    "1": {
-      "UserID": 1,
-      "Username": "photographyenthusiast",
-      "Email": "enthusiast@example.com",
-      "PasswordDigest": "hashed_password",
-      "FullName": "John Doe",
-      "JoinDate": "2023-01-01",
-      "Bio": "Capturing moments forever with pictures",
-      "Website": "https://photographyenthusiast.com",
-      "ProfilePicture": "https://example.com/profile.jpg",
-      "SessionToken": "abcdefghijk"
-    }
-  }
-},
+    "users": {
+      "1": {
+        "UserID": 1,
+        "Username": "photographyenthusiast",
+        "Email": "enthusiast@example.com",
+        "PasswordDigest": "hashed_password",
+        "FullName": "John Doe",
+        "JoinDate": "2023-01-01",
+        "Bio": "Capturing moments forever with pictures",
+        "Website": "https://photographyenthusiast.com",
+        "ProfilePicture": "https://example.com/profile.jpg",
+        "SessionToken": "abcdefghijk"
+      }
+    },
     "photos": {
       "101": {
         "PhotoID": 101,
@@ -85,9 +81,9 @@
     "photoUpload": ["The photo file is too large"],
     "albumCreation": ["Album title cannot be blank"]
   },
-ui: {
-    loading: true/false,
-    modal: true/false
+  "ui": {
+    "loading": false,
+    "modal": false
   },
   "session": {
     "currentUserId": 1
