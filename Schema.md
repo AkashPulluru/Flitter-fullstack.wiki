@@ -3,16 +3,16 @@
 ## Users Table
 | Column Name     | Data Type | Constraints               |
 |-----------------|-----------|---------------------------|
-| UserID          | INT       | PRIMARY KEY               |
-| Username        | STRING    | UNIQUE, NOT NULL          |
-| Email           | STRING    | UNIQUE, NOT NULL          |
-| PasswordDigest  | STRING    | UNIQUE, NOT NULL          |
-| FullName        | STRING    |                           |
-| JoinDate        | DATE      | NOT NULL                  |
-| Bio             | STRING    |                           |
-| Website         | STRING    |                           |
-| ProfilePicture  | STRING    |                           |
-| SessionToken    | STRING    | UNIQUE                    |
+| UserID          | int       | primary key               |
+| Username        | string    | unique, not null          |
+| Email           | string    | unique, not null          |
+| PasswordDigest  | string    | unique, not null          |
+| FullName        | string    |                           |
+| JoinDate        | date      | not null                  |
+| Bio             | string    |                           |
+| Website         | string    |                           |
+| ProfilePicture  | string    |                           |
+| SessionToken    | string    | unique                    |
 
 + index on `Username, unique: true`
 + index on `Email, unique: true`
@@ -26,12 +26,12 @@
 ## Photos Table
 | Column Name     | Data Type | Constraints               |
 |-----------------|-----------|---------------------------|
-| PhotoID         | INT       | PRIMARY KEY               |
-| UserID          | INT       | FOREIGN KEY, NOT NULL     |
-| Title           | STRING    | NOT NULL                  |
-| Description     | STRING    |                           |
-| UploadDate      | DATETIME  | NOT NULL                  |
-| URL             | STRING    | NOT NULL                  |
+| PhotoID         | int       | primary key               |
+| UserID          | int       | foreign key, not null     |
+| Title           | string    | not null                  |
+| Description     | string    |                           |
+| UploadDate      | datetime  | not null                  |
+| URL             | string    | not null                  |
 
 + `UserID` references `Users`
 + index on `UserID`
@@ -44,11 +44,11 @@
 ## Albums Table
 | Column Name     | Data Type | Constraints               |
 |-----------------|-----------|---------------------------|
-| AlbumID         | INT       | PRIMARY KEY               |
-| UserID          | INT       | FOREIGN KEY, NOT NULL     |
-| Title           | STRING    | NOT NULL                  |
-| Description     | STRING    |                           |
-| CreationDate    | DATE      | NOT NULL                  |
+| AlbumID         | int       | primary key               |
+| UserID          | int       | foreign key, not null     |
+| Title           | string    | not null                  |
+| Description     | string    |                           |
+| CreationDate    | date      | not null                  |
 
 + `UserID` references `Users`
 + index on `UserID`
@@ -58,8 +58,8 @@
 ## Album_Photos Table
 | Column Name     | Data Type | Constraints               |
 |-----------------|-----------|---------------------------|
-| AlbumID         | INT       | FOREIGN KEY, NOT NULL     |
-| PhotoID         | INT       | FOREIGN KEY, NOT NULL     |
+| AlbumID         | int       | foreign key, not null     |
+| PhotoID         | int       | foreign key, not null     |
 
 + `AlbumID` references `Albums`
 + `PhotoID` references `Photos`
@@ -71,8 +71,8 @@
 ## Tags Table
 | Column Name     | Data Type | Constraints               |
 |-----------------|-----------|---------------------------|
-| TagID           | INT       | PRIMARY KEY               |
-| TagName         | STRING    | UNIQUE, NOT NULL          |
+| TagID           | int       | primary key               |
+| TagName         | string    | unique, not null          |
 
 + index on `TagName`
 + `has_many :photo_tags`
@@ -80,8 +80,8 @@
 ## Photo_Tags Table
 | Column Name     | Data Type | Constraints               |
 |-----------------|-----------|---------------------------|
-| PhotoID         | INT       | FOREIGN KEY, NOT NULL     |
-| TagID           | INT       | FOREIGN KEY, NOT NULL     |
+| PhotoID         | int       | foreign key, not null     |
+| TagID           | int       | foreign key, not null     |
 
 + `PhotoID` references `Photos`
 + `TagID` references `Tags`
@@ -93,11 +93,11 @@
 ## Comments Table
 | Column Name     | Data Type | Constraints               |
 |-----------------|-----------|---------------------------|
-| CommentID       | INT       | PRIMARY KEY               |
-| PhotoID         | INT       | FOREIGN KEY, NOT NULL     |
-| UserID          | INT       | FOREIGN KEY, NOT NULL     |
-| CommentText     | STRING    | NOT NULL                  |
-| CommentDate     | DATETIME  | NOT NULL                  |
+| CommentID       | int       | primary key               |
+| PhotoID         | int       | foreign key, not null     |
+| UserID          | int       | foreign key, not null     |
+| CommentText     | string    | not null                  |
+| CommentDate     | datetime  | not null                  |
 
 + `PhotoID` references `Photos`
 + `UserID` references `Users`
@@ -109,10 +109,10 @@
 ## Favorites Table
 | Column Name     | Data Type | Constraints               |
 |-----------------|-----------|---------------------------|
-| FavoriteID      | INT       | PRIMARY KEY               |
-| PhotoID         | INT       | FOREIGN KEY, NOT NULL     |
-| UserID          | INT       | FOREIGN KEY, NOT NULL     |
-| FavoriteDate    | DATETIME  | NOT NULL                  |
+| FavoriteID      | int       | primary key               |
+| PhotoID         | int       | foreign key, not null     |
+| UserID          | int       | foreign key, not null     |
+| FavoriteDate    | datetime  | not null                  |
 
 + `PhotoID` references `Photos`
 + `UserID` references `Users`
@@ -124,9 +124,9 @@
 ## Followers Table
 | Column Name        | Data Type | Constraints               |
 |--------------------|-----------|---------------------------|
-| FollowerID         | INT       | PRIMARY KEY               |
-| FollowingUserID    | INT       | FOREIGN KEY, NOT NULL     |
-| FollowerUserID     | INT       | FOREIGN KEY, NOT NULL     |
+| FollowerID         | int       | primary key               |
+| FollowingUserID    | int       | foreign key, not null     |
+| FollowerUserID     | int       | foreign key, not null     |
 
 + `FollowingUserID` references `Users`
 + `FollowerUserID` references `Users`
