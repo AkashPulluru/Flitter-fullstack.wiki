@@ -14,8 +14,8 @@
 | ProfilePicture  | string    |                           |
 | SessionToken    | string    | unique                    |
 
-+ index on `Username, unique: true`
-+ index on `Email, unique: true`
++ index on `Username'
++ index on `Email'
 + `has_many :photos`
 + `has_many :albums`
 + `has_many :comments`
@@ -132,5 +132,5 @@
 + `FollowerUserID` references `Users`
 + index on `FollowingUserID`
 + index on `FollowerUserID`
-+ `belongs_to :following, class_name: 'User'`
-+ `belongs_to :follower, class_name: 'User'`
++ `belongs_to :following`
++ `belongs_to :follower
