@@ -4,15 +4,15 @@
 | Column Name     | Data Type | Constraints               |
 |-----------------|-----------|---------------------------|
 | UserID          | INT       | PRIMARY KEY               |
-| Username        | VARCHAR   | UNIQUE, NOT NULL          |
-| Email           | VARCHAR   | UNIQUE, NOT NULL          |
-| PasswordDigest  | VARCHAR   | UNIQUE, NOT NULL          |
-| FullName        | VARCHAR   |                           |
+| Username        | STRING    | UNIQUE, NOT NULL          |
+| Email           | STRING    | UNIQUE, NOT NULL          |
+| PasswordDigest  | STRING    | UNIQUE, NOT NULL          |
+| FullName        | STRING    |                           |
 | JoinDate        | DATE      | NOT NULL                  |
 | Bio             | TEXT      |                           |
-| Website         | VARCHAR   |                           |
-| ProfilePicture  | VARCHAR   |                           |
-| SessionToken    | VARCHAR   | UNIQUE                    |
+| Website         | STRING    |                           |
+| ProfilePicture  | STRING    |                           |
+| SessionToken    | STRING    | UNIQUE                    |
 
 + index on `Username, unique: true`
 + index on `Email, unique: true`
@@ -20,24 +20,24 @@
 + `has_many :albums`
 + `has_many :comments`
 + `has_many :favorites`
-+ `has_many :followings
-+ `has_many :followers
++ `has_many :followings`
++ `has_many :followers`
 
 ## Photos Table
 | Column Name     | Data Type | Constraints               |
 |-----------------|-----------|---------------------------|
 | PhotoID         | INT       | PRIMARY KEY               |
 | UserID          | INT       | FOREIGN KEY, NOT NULL     |
-| Title           | VARCHAR   | NOT NULL                  |
+| Title           | STRING    | NOT NULL                  |
 | Description     | TEXT      |                           |
 | UploadDate      | DATETIME  | NOT NULL                  |
-| URL             | VARCHAR   | NOT NULL                  |
+| URL             | STRING    | NOT NULL                  |
 
 + `UserID` references `Users`
 + index on `UserID`
 + `belongs_to :user`
-+ `has_many :album_photos
-+ `has_many :photo_tags
++ `has_many :album_photos`
++ `has_many :photo_tags`
 + `has_many :comments`
 + `has_many :favorites`
 
@@ -46,14 +46,14 @@
 |-----------------|-----------|---------------------------|
 | AlbumID         | INT       | PRIMARY KEY               |
 | UserID          | INT       | FOREIGN KEY, NOT NULL     |
-| Title           | VARCHAR   | NOT NULL                  |
+| Title           | STRING    | NOT NULL                  |
 | Description     | TEXT      |                           |
 | CreationDate    | DATE      | NOT NULL                  |
 
 + `UserID` references `Users`
 + index on `UserID`
 + `belongs_to :user`
-+ `has_many :album_photos
++ `has_many :album_photos`
 
 ## Album_Photos Table
 | Column Name     | Data Type | Constraints               |
@@ -72,10 +72,10 @@
 | Column Name     | Data Type | Constraints               |
 |-----------------|-----------|---------------------------|
 | TagID           | INT       | PRIMARY KEY               |
-| TagName         | VARCHAR   | UNIQUE, NOT NULL          |
+| TagName         | STRING    | UNIQUE, NOT NULL          |
 
-+ index on `TagName
-+ `has_many :photo_tags
++ index on `TagName`
++ `has_many :photo_tags`
 
 ## Photo_Tags Table
 | Column Name     | Data Type | Constraints               |
@@ -125,13 +125,12 @@
 | Column Name        | Data Type | Constraints               |
 |--------------------|-----------|---------------------------|
 | FollowerID         | INT       | PRIMARY KEY               |
-| FollowerUserID     | INT       | FOREIGN KEY, NOT NULL     |
 | FollowingUserID    | INT       | FOREIGN KEY, NOT NULL     |
-| FollowDate         | DATETIME  | NOT NULL                  |
+| FollowerUserID     | INT       | FOREIGN KEY, NOT NULL     |
 
-+ `FollowerUserID` references `Users` 
 + `FollowingUserID` references `Users`
-+ index on `FollowerUserID`
++ `FollowerUserID` references `Users`
 + index on `FollowingUserID`
-+ `belongs_to :follower
-+ `belongs_to :following
++ index on `FollowerUserID`
++ `belongs_to :following, class_name: 'User'`
++ `belongs_to :follower, class_name: 'User'`
