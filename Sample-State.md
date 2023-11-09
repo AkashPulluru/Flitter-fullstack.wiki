@@ -17,8 +17,7 @@
       "SessionToken": "abcdefghijk"
     }
   }
-}
-    },
+},
     "photos": {
       "101": {
         "PhotoID": 101,
