@@ -4,10 +4,10 @@
 | Column Name     | Data Type | Constraints               |
 |-----------------|-----------|---------------------------|
 | UserID          | int       | primary key               |
-| Username        | string    | unique, not null          |
 | Email           | string    | unique, not null          |
 | PasswordDigest  | string    | unique, not null          |
-| FullName        | string    |                           |
+| First_Name      | string    |                           |
+| Last_Name        | string    |                           |
 | JoinDate        | date      | not null                  |
 | Bio             | string    |                           |
 | Website         | string    |                           |
